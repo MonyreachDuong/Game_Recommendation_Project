@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Recommendations - Login</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Login Page Styles */
+        .login-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .login-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-container h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .form-toggle {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-toggle button {
+            flex: 1;
+            padding: 0.75rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            position: relative;
+        }
+
+        .form-toggle button.active {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .form-toggle button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #667eea;
+            border-radius: 3px 3px 0 0;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .auth-form button {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .message {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.error {
+            background-color: #ffebee;
+            color: #d32f2f;
+            display: block;
+        }
+
+        .message.success {
+            background-color: #e8f5e9;
+            color: #388e3c;
+            display: block;
+        }
+
+        /* Form Page Styles */
+        .form-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 1rem;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .form-container h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-container p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            border-color: #f5576c;
+        }
+
+        .category-card input[type="checkbox"] {
+            display: none;
+        }
+
+        .category-card input[type="checkbox"]:checked + span {
+            color: #f5576c;
+            font-weight: 600;
+        }
+
+        .category-card input[type="checkbox"]:checked ~ .category-card {
+            border-color: #f5576c;
+            background-color: #fff5f7;
+        }
+
+        .selected-count {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        #submitBtn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #submitBtn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-header h1 {
+            color: #333;
+            margin-right: 2rem;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar {
+            display: flex;
+        }
+
+        .search-bar input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+            width: 250px;
+        }
+
+        .search-bar button {
+            padding: 0.5rem 1rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+
+        .account-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #logoutBtn {
+            padding: 0.5rem 1rem;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .dashboard-main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .games-section {
+            margin-bottom: 3rem;
+        }
+
+        .games-section h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            border-left: 4px solid #667eea;
+            padding-left: 0.75rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-image {
+            height: 180px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-info {
+            padding: 1.5rem;
+        }
+
+        .game-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .game-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .game-downloads {
+            color: #666;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .thumbs-up {
+            color: #4caf50;
+        }
+
+        .thumbs-down {
+            color: #f44336;
+        }
+
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-tag {
+            background: #e0e0e0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .game-price {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .free {
+            color: #4caf50;
+        }
+
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .popup {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .popup h3 {
+            margin-bottom: 1rem;
+            color: #d32f2f;
+        }
+
+        .popup p {
+            margin-bottom: 1.5rem;
+        }
+
+        .popup button {
+            padding: 0.5rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .header-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-bar input {
+                width: 100%;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="login-body">
+    <!-- Login/Signup Screen -->
+    <div class="login-container" id="loginScreen">
+        <h1>Game Recommendations</h1>
+        <div class="form-toggle">
+            <button id="loginToggle" class="active">Login</button>
+            <button id="signupToggle">Sign Up</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active">
+            <div class="input-group">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" required>
+            </div>
+            <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit">Log In</button>
+        </form>
+        
+        <!-- Signup Form -->
+        <form id="signupForm" class="auth-form">
+            <div class="input-group">
+                <label for="signupUsername">Username</label>
+                <input type="text" id="signupUsername" required>
+            </div>
+            <div class="input-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required>
+            </div>
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+            <button type="submit">Sign Up</button>
+        </form>
+        
+        <div id="authMessage" class="message"></div>
+    </div>
+
+    <!-- Form Screen (initially hidden) -->
+    <div class="form-container" id="formScreen" style="display: none;">
+        <h1>Select Your Favorite Game Categories</h1>
+        <p>Choose up to 3 categories that interest you the most</p>
+        
+        <form id="preferenceForm">
+            <div class="categories-grid">
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="action">
+                    <span>Action</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="adventure">
+                    <span>Adventure</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="rpg">
+                    <span>RPG</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="strategy">
+                    <span>Strategy</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="sports">
+                    <span>Sports</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="fps">
+                    <span>FPS</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="racing">
+                    <span>Racing</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="simulation">
+                    <span>Simulation</span>
+                </label>
+            </div>
+            
+            <div class="selected-count">Selected: <span id="selectedCount">0</span>/3</div>
+            <button type="submit" id="submitBtn" disabled>Continue to Dashboard</button>
+        </form>
+    </div>
+
+    <!-- Dashboard Screen (initially hidden) -->
+    <div id="dashboardScreen" style="display: none;">
+        <header class="dashboard-header">
+            <h1>Game Recommendations</h1>
+            <div class="header-controls">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search for games...">
+                    <button id="searchBtn">Search</button>
+                </div>
+                <div class="account-profile">
+                    <span id="usernameDisplay"></span>
+                    <button id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <main class="dashboard-main">
+            <section class="games-section" id="recommendedSection">
+                <h2>Recommended For You</h2>
+                <div id="recommendedGames" class="games-grid">
+                    <!-- Recommended games will be dynamically inserted here -->
+                </div>
+            </section>
+            
+            <section class="games-section" id="popularSection">
+                <h2>Most Downloaded Games</h2>
+                <div id="popularGames" class="games-grid">
+                    <!-- Popular games will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <section class="games-section" id="searchResultsSection" style="display: none;">
+                <h2>Search Results</h2>
+                <div id="searchResults" class="games-grid">
+                    <!-- Search results will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Password Mismatch Popup -->
+    <div class="popup-overlay" id="passwordMismatchPopup">
+        <div class="popup">
+            <h3>Password Mismatch</h3>
+            <p>The confirm password does not match the password you entered.</p>
+            <button onclick="document.getElementById('passwordMismatchPopup').style.display = 'none'">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // User management and data storage
+        class UserManager {
+            constructor() {
+                this.usersKey = 'gameRecommendationUsers';
+                this.currentUserKey = 'currentGameRecommendationUser';
+                this.init();
+            }
+            
+            init() {
+                // Initialize users in localStorage if not exists
+                if (!localStorage.getItem(this.usersKey)) {
+                    localStorage.setItem(this.usersKey, JSON.stringify({}));
+                }
+            }
+            
+            getUsers() {
+                return JSON.parse(localStorage.getItem(this.usersKey) || '{}');
+            }
+            
+            saveUsers(users) {
+                localStorage.setItem(this.usersKey, JSON.stringify(users));
+            }
+            
+            usernameExists(username) {
+                const users = this.getUsers();
+                return username in users;
+            }
+            
+            registerUser(username, password, categories = []) {
+                if (this.usernameExists(username)) {
+                    return { success: false, message: 'Username already exists' };
+                }
+                
+                const users = this.getUsers();
+                users[username] = { password, categories };
+                this.saveUsers(users);
+                
+                return { success: true, message: 'User registered successfully' };
+            }
+            
+            loginUser(username, password) {
+                const users = this.getUsers();
+                
+                if (!this.usernameExists(username)) {
+                    return { success: false, message: 'User does not exist' };
+                }
+                
+                if (users[username].password !== password) {
+                    return { success: false, message: 'Incorrect password' };
+                }
+                
+                // Store current user in localStorage
+                localStorage.setItem(this.currentUserKey, username);
+                
+                return { 
+                    success: true, 
+                    message: 'Login successful',
+                    hasPreferences: users[username].categories.length > 0
+                };
+            }
+            
+            getCurrentUser() {
+                const username = localStorage.getItem(this.currentUserKey);
+                if (!username) return null;
+                
+                const users = this.getUsers();
+                return { username, ...users[username] };
+            }
+            
+            logoutUser() {
+                localStorage.removeItem(this.currentUserKey);
+            }
+            
+            updateUserCategories(username, categories) {
+                const users = this.getUsers();
+                
+                if (!this.usernameExists(username)) {
+                    return { success: false, message: 'User does not exist' };
+                }
+                
+                users[username].categories = categories;
+                this.saveUsers(users);
+                
+                return { success: true, message: 'Preferences updated successfully' };
+            }
+        }
+
+        // Game data - in a real application, this would come from a database
+        const gameData = [
+            {
+                id: 1,
+                title: "Epic Adventure",
+                description: "Embark on a journey through mystical lands and ancient ruins.",
+                image: "https://via.placeholder.com/300x180?text=Epic+Adventure",
+                downloads: 1250000,
+                thumbsUp: 85,
+                thumbsDown: 15,
+                tags: ["adventure", "rpg", "fantasy"],
+                price: 29.99
+            },
+            {
+                id: 2,
+                title: "Space Warriors",
+                description: "Battle alien invaders in this fast-paced FPS game.",
+                image: "https://via.placeholder.com/300x180?text=Space+Warriors",
+                downloads: 980000,
+                thumbsUp: 78,
+                thumbsDown: 22,
+                tags: ["fps", "action", "sci-fi"],
+                price: 19.99
+            },
+            {
+                id: 3,
+                title: "Soccer Championship",
+                description: "Experience the thrill of professional soccer with realistic physics.",
+                image: "https://via.placeholder.com/300x180?text=Soccer+Championship",
+                downloads: 750000,
+                thumbsUp: 82,
+                thumbsDown: 18,
+                tags: ["sports", "simulation"],
+                price: 39.99
+            },
+            {
+                id: 4,
+                title: "Racing Extreme",
+                description: "High-speed racing with stunning graphics and realistic car models.",
+                image: "https://via.placeholder.com/300x180?text=Racing+Extreme",
+                downloads: 1100000,
+                thumbsUp: 91,
+                thumbsDown: 9,
+                tags: ["racing", "action"],
+                price: 24.99
+            },
+            {
+                id: 5,
+                title: "Strategy Empire",
+                description: "Build your empire and conquer opponents in this strategic masterpiece.",
+                image: "https://via.placeholder.com/300x180?text=Strategy+Empire",
+                downloads: 620000,
+                thumbsUp: 89,
+                thumbsDown: 11,
+                tags: ["strategy", "simulation"],
+                price: 34.99
+            },
+            {
+                id: 6,
+                title: "Puzzle Quest",
+                description: "Challenge your mind with hundreds of intricate puzzles.",
+                image: "https://via.placeholder.com/300x180?text=Puzzle+Quest",
+                downloads: 890000,
+                thumbsUp: 94,
+                thumbsDown: 6,
+                tags: ["puzzle", "adventure"],
+                price: 9.99
+            },
+            {
+                id: 7,
+                title: "Zombie Survival",
+                description: "Survive the zombie apocalypse in this thrilling action game.",
+                image: "https://via.placeholder.com/300x180?text=Zombie+Survival",
+                downloads: 1350000,
+                thumbsUp: 87,
+                thumbsDown: 13,
+                tags: ["action", "horror", "fps"],
+                price: 29.99
+            },
+            {
+                id: 8,
+                title: "Farm Simulator",
+                description: "Build and manage your own farm in this relaxing simulation game.",
+                image: "https://via.placeholder.com/300x180?text=Farm+Simulator",
+                downloads: 720000,
+                thumbsUp: 90,
+                thumbsDown: 10,
+                tags: ["simulation", "casual"],
+                price: 14.99
+            },
+            {
+                id: 9,
+                title: "Free Runner",
+                description: "Parkour through urban environments in this free-to-play game.",
+                image: "https://via.placeholder.com/300x180?text=Free+Runner",
+                downloads: 1850000,
+                thumbsUp: 80,
+                thumbsDown: 20,
+                tags: ["action", "sports"],
+                price: 0
+            }
+        ];
+
+        // Initialize user manager
+        const userManager = new UserManager();
+
+        // DOM Content Loaded event
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const currentUser = userManager.getCurrentUser();
+            
+            if (currentUser) {
+                if (currentUser.categories && currentUser.categories.length > 0) {
+                    showDashboard();
+                } else {
+                    showFormScreen();
+                }
+            } else {
+                showLoginScreen();
+            }
+            
+            // Initialize the current screen
+            initLoginPage();
+        });
+
+        // Screen navigation functions
+        function showLoginScreen() {
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('formScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'none';
+        }
+
+        function showFormScreen() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('formScreen').style.display = 'block';
+            document.getElementById('dashboardScreen').style.display = 'none';
+            initFormPage();
+        }
+
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('formScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'block';
+            initDashboardPage();
+        }
+
+        // Login Page Initialization
+        function initLoginPage() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginToggle = document.getElementById('loginToggle');
+            const signupToggle = document.getElementById('signupToggle');
+            const authMessage = document.getElementById('authMessage');
+            
+            // Form toggle functionality
+            loginToggle.addEventListener('click', () => {
+                loginToggle.classList.add('active');
+                signupToggle.classList.remove('active');
+                loginForm.classList.add('active');
+                signupForm.classList.remove('active');
+                authMessage.style.display = 'none';
+            });
+            
+            signupToggle.addEventListener('click', () => {
+                signupToggle.classList.add('active');
+                loginToggle.classList.remove('active');
+                signupForm.classList.add('active');
+                loginForm.classList.remove('active');
+                authMessage.style.display = 'none';
+            });
+            
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                const result = userManager.loginUser(username, password);
+                
+                if (result.success) {
+                    if (result.hasPreferences) {
+                        showDashboard();
+                    } else {
+                        showFormScreen();
+                    }
+                } else {
+                    showAuthMessage(result.message, 'error');
+                }
+            });
+            
+            // Signup form submission
+            signupForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('signupUsername').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                // Validate passwords match
+                if (password !== confirmPassword) {
+                    document.getElementById('passwordMismatchPopup').style.display = 'flex';
+                    return;
+                }
+                
+                const result = userManager.registerUser(username, password);
+                
+                if (result.success) {
+                    showAuthMessage('Account created successfully. You can now log in.', 'success');
+                    // Switch to login form
+                    loginToggle.click();
+                    // Clear signup form
+                    signupForm.reset();
+                } else {
+                    showAuthMessage(result.message, 'error');
+                }
+            });
+            
+            function showAuthMessage(message, type) {
+                authMessage.textContent = message;
+                authMessage.className = `message ${type}`;
+            }
+        }
+
+        // Form Page Initialization
+        function initFormPage() {
+            const currentUser = userManager.getCurrentUser();
+            
+            const checkboxes = document.querySelectorAll('input[name="category"]');
+            const selectedCount = document.getElementById('selectedCount');
+            const submitBtn = document.getElementById('submitBtn');
+            const form = document.getElementById('preferenceForm');
+            
+            // Update selected count
+            function updateSelectedCount() {
+                const selected = document.querySelectorAll('input[name="category"]:checked').length;
+                selectedCount.textContent = selected;
+                submitBtn.disabled = selected === 0 || selected > 3;
+            }
+            
+            // Add event listeners to checkboxes
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const selected = document.querySelectorAll('input[name="category"]:checked').length;
+                    
+                    // Limit to 3 selections
+                    if (selected > 3) {
+                        this.checked = false;
+                    }
+                    
+                    updateSelectedCount();
+                });
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const selectedCategories = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+                    .map(checkbox => checkbox.value);
+                
+                // Update user preferences
+                userManager.updateUserCategories(currentUser.username, selectedCategories);
+                
+                // Redirect to dashboard
+                showDashboard();
+            });
+        }
+
+        // Dashboard Page Initialization
+        function initDashboardPage() {
+            const currentUser = userManager.getCurrentUser();
+            
+            // Display username
+            document.getElementById('usernameDisplay').textContent = currentUser.username;
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                userManager.logoutUser();
+                showLoginScreen();
+            });
+            
+            // Search functionality
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Load games
+            loadRecommendedGames(currentUser.categories);
+            loadPopularGames();
+        }
+
+        function loadRecommendedGames(userCategories) {
+            const container = document.getElementById('recommendedGames');
+            container.innerHTML = '';
+            
+            // Filter games based on user preferences
+            let recommendedGames = gameData.filter(game => 
+                game.tags.some(tag => userCategories.includes(tag))
+            );
+            
+            // If no recommendations based on preferences, show some popular games
+            if (recommendedGames.length === 0) {
+                recommendedGames = gameData.sort((a, b) => b.downloads - a.downloads).slice(0, 3);
+            }
+            
+            // Display games
+            recommendedGames.forEach(game => {
+                container.appendChild(createGameCard(game));
+            });
+        }
+
+        function loadPopularGames() {
+            const container = document.getElementById('popularGames');
+            container.innerHTML = '';
+            
+            // Get most downloaded games
+            const popularGames = gameData.sort((a, b) => b.downloads - a.downloads).slice(0, 6);
+            
+            // Display games
+            popularGames.forEach(game => {
+                container.appendChild(createGameCard(game));
+            });
+        }
+
+        function createGameCard(game) {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+            
+            card.innerHTML = `
+                <div class="game-image" style="background-image: url('${game.image}')"></div>
+                <div class="game-info">
+                    <h3 class="game-title">${game.title}</h3>
+                    <p class="game-description">${game.description}</p>
+                    <div class="game-stats">
+                        <span class="game-downloads">${formatDownloads(game.downloads)} downloads</span>
+                        <div class="game-rating">
+                            <span class="thumbs-up">${game.thumbsUp}% 👍</span>
+                            <span class="thumbs-down">${game.thumbsDown}% 👎</span>
+                        </div>
+                    </div>
+                    <div class="game-tags">
+                        ${game.tags.map(tag => `<span class="game-tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="game-price ${game.price === 0 ? 'free' : ''}">
+                        ${game.price === 0 ? 'Free to Play' : `$${game.price.toFixed(2)}`}
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function formatDownloads(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num;
+        }
+
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            // If search term is empty, reset to default view
+            if (!searchTerm) {
+                resetDashboard();
+                return;
+            }
+            
+            // Filter games based on search term
+            const filteredGames = gameData.filter(game => 
+                game.title.toLowerCase().includes(searchTerm) || 
+                game.description.toLowerCase().includes(searchTerm) ||
+                game.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+            
+            // Hide regular sections and show search results
+            document.getElementById('recommendedSection').style.display = 'none';
+            document.getElementById('popularSection').style.display = 'none';
+            document.getElementById('searchResultsSection').style.display = 'block';
+            
+            // Display search results
+            const searchContainer = document.getElementById('searchResults');
+            searchContainer.innerHTML = '';
+            
+            if (filteredGames.length === 0) {
+                searchContainer.innerHTML = '<p>No games found matching your search.</p>';
+            } else {
+                filteredGames.forEach(game => {
+                    searchContainer.appendChild(createGameCard(game));
+                });
+            }
+        }
+
+        function resetDashboard() {
+            // Show regular sections and hide search results
+            document.getElementById('recommendedSection').style.display = 'block';
+            document.getElementById('popularSection').style.display = 'block';
+            document.getElementById('searchResultsSection').style.display = 'none';
+            
+            // Clear search input
+            document.getElementById('searchInput').value = '';
+            
+            // Reload games
+            const currentUser = userManager.getCurrentUser();
+            loadRecommendedGames(currentUser.categories);
+            loadPopularGames();
+        }
+    </script>
+</body>
+</html>

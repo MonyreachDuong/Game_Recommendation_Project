@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Game Preferences</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="form-body">
+    <div class="form-container">
+        <h1>Select Your Favorite Game Categories</h1>
+        <p>Choose up to 3 categories that interest you the most</p>
+        
+        <form id="preferenceForm">
+            <div class="categories-grid">
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="action">
+                    <span>Action</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="adventure">
+                    <span>Adventure</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="rpg">
+                    <span>RPG</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="strategy">
+                    <span>Strategy</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="sports">
+                    <span>Sports</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="fps">
+                    <span>FPS</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="racing">
+                    <span>Racing</span>
+                </label>
+                <label class="category-card">
+                    <input type="checkbox" name="category" value="simulation">
+                    <span>Simulation</span>
+                </label>
+            </div>
+            
+            <div class="selected-count">Selected: <span id="selectedCount">0</span>/3</div>
+            <button type="submit" id="submitBtn" disabled>Continue to Dashboard</button>
+        </form>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
